@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NovaFlow helps teams bring tasks, workflows, and collaboration into one clear workspace.">
+  <meta name="theme-color" content="#0b1020">
+  <title>NovaFlow — Make work flow</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#121a30;--muted:#a9b4ca;--text:#f5f7ff;--a:#79e3ce;--b:#8aa8ff;--line:rgba(255,255,255,.12)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(77,111,220,.22),transparent 34%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{height:78px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+    nav{display:flex;align-items:center;justify-content:space-between;width:100%}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:21px;letter-spacing:-.5px}
+    .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#10182a;font-weight:900}
+    .links{display:flex;gap:28px;color:var(--muted);font-size:14px}.links a:hover{color:var(--text)}
+    .nav-cta,.button{padding:11px 17px;border-radius:999px;background:var(--text);color:#10182a;font-weight:700;font-size:14px;display:inline-block}
+    .hero{padding:104px 0 82px;display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}
+    .eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--a);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+    .dot{width:7px;height:7px;background:var(--a);border-radius:50%;box-shadow:0 0 16px var(--a)}
+    h1{font-size:clamp(48px,6.3vw,76px);line-height:1.02;letter-spacing:-4px;margin:20px 0 22px}
+    h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:18px;color:var(--muted);max-width:560px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:13px;align-items:center;flex-wrap:wrap}.button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .visual{min-height:390px;position:relative;display:grid;place-items:center}
+    .orb{position:absolute;width:300px;height:300px;border-radius:50%;background:linear-gradient(135deg,rgba(121,227,206,.18),rgba(138,168,255,.2));filter:blur(2px)}
+    .dash{position:relative;width:100%;max-width:440px;border:1px solid rgba(255,255,255,.16);background:rgba(18,26,48,.86);border-radius:22px;padding:22px;box-shadow:0 28px 80px rgba(0,0,0,.35);transform:rotate(2deg);backdrop-filter:blur(16px)}
+    .dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-size:13px;color:var(--muted)}
+    .status{background:rgba(121,227,206,.13);color:var(--a);padding:5px 9px;border-radius:30px;font-size:11px}
+    .task{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+    .check{width:20px;height:20px;border:1px solid rgba(121,227,206,.7);border-radius:7px;display:grid;place-items:center;color:var(--a);font-size:12px}
+    .task strong{display:block;font-size:13px}.task small{color:var(--muted);font-size:11px}
+    .bar{margin-left:auto;width:58px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--a) 70%,rgba(255,255,255,.12) 70%)}
+    section{padding:76px 0;border-top:1px solid var(--line)}
+    .section-head{max-width:650px;margin-bottom:34px}.kicker{color:var(--a);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    h2{font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:-1.8px;margin:12px 0}
+    .sub{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{padding:25px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}
+    .icon{width:42px;height:42px;border-radius:13px;background:rgba(121,227,206,.12);color:var(--a);display:grid;place-items:center;font-size:20px;margin-bottom:19px}
+    h3{font-size:18px;margin:0 0 8px}.card p{font-size:14px;color:var(--muted);margin:0}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .principles{display:grid;gap:13px}.principle{padding:17px 19px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+    .principle strong{display:block;margin-bottom:3px}.principle span{color:var(--muted);font-size:13px}
+    .contact{border:1px solid rgba(121,227,206,.25);border-radius:24px;padding:38px;background:linear-gradient(120deg,rgba(121,227,206,.1),rgba(138,168,255,.08))}
+    .contact-row{display:flex;justify-content:space-between;gap:30px;align-items:center}
+    footer{padding:28px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+    @media(max-width:760px){.links{display:none}.hero{grid-template-columns:1fr;padding:75px 0 55px;gap:20px}.visual{min-height:330px}.grid{grid-template-columns:1fr}.about{grid-template-columns:1fr;gap:28px}.contact-row{display:block}h1{letter-spacing:-2.5px}.dash{transform:none}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#"><span class="logo">N</span> NovaFlow</a>
+  <div class="links"><a href="#product">Product</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <a class="nav-cta" href="#contact">Get in touch ↗</a>
+</nav></div></header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> A clearer way to work</div>
+      <h1>Make work<br><span>flow forward.</span></h1>
+      <p class="lead">NovaFlow is a workflow and productivity platform concept designed to help teams organize tasks, streamline everyday processes, and keep collaboration moving in one clear workspace.</p>
+      <div class="hero-actions"><a class="button" href="#product">Explore the vision ↘</a><a class="button secondary" href="#about">About NovaFlow</a></div>
+    </div>
+    <div class="visual" aria-label="Illustrative product dashboard">
+      <div class="orb"></div>
+      <div class="dash">
+        <div class="dash-top"><strong>Workspace overview</strong><span class="status">● On track</span></div>
+        <div class="task"><span class="check">✓</span><div><strong>Plan the next milestone</strong><small>Project planning · Today</small></div><span class="bar"></span></div>
+        <div class="task"><span class="check">✓</span><div><strong>Review team priorities</strong><small>Team workflow · In progress</small></div><span class="bar"></span></div>
+        <div class="task"><span class="check">↗</span><div><strong>Improve the process</strong><small>Operations · Upcoming</small></div><span class="bar" style="background:linear-gradient(90deg,var(--b) 38%,rgba(255,255,255,.12) 38%)"></span></div>
+        <div class="task"><span class="check">+</span><div><strong>Bring the work together</strong><small>One shared workspace</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="product"><div class="wrap">
+    <div class="section-head"><div class="kicker">The product</div><h2>Less busywork.<br>More meaningful progress.</h2><p class="sub">NovaFlow aims to make day-to-day work easier to understand, coordinate, and improve.</p></div>
+    <div class="grid">
+      <article class="card"><div class="icon">◎</div><h3>Organized workflows</h3><p>Bring tasks and recurring processes into a structured workspace where priorities are easier to follow.</p></article>
+      <article class="card"><div class="icon">↗</div><h3>Smoother collaboration</h3><p>Give teams a shared view of responsibilities, progress, and the next steps that matter.</p></article>
+      <article class="card"><div class="icon">✳</div><h3>Room to automate</h3><p>Identify repetitive work and make space for simpler, more consistent ways of getting things done.</p></article>
+    </div>
+  </div></section>
+
+  <section id="about"><div class="wrap about">
+    <div><div class="kicker">About NovaFlow</div><h2>Built around a simple idea.</h2><p class="sub">Good work happens when people have clarity. NovaFlow is being shaped around that principle: make processes easier to see, make teamwork easier to coordinate, and help people spend more time moving important work forward.</p></div>
+    <div class="principles">
+      <div class="principle"><strong>Clarity by design</strong><span>Make priorities and progress easier to understand.</span></div>
+      <div class="principle"><strong>Useful simplicity</strong><span>Keep the experience focused on practical everyday needs.</span></div>
+      <div class="principle"><strong>Built to grow</strong><span>Create a flexible foundation that can evolve with teams.</span></div>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap"><div class="contact"><div class="contact-row">
+    <div><div class="kicker">Let's connect</div><h2>Move your next idea forward.</h2><p class="sub">Have a question or want to learn more about NovaFlow? Get in touch.</p></div>
+    <a class="button" href="mailto:REPLACE_WITH_YOUR_COMPANY_EMAIL">Contact NovaFlow ↗</a>
+  </div></div></div></section>
+</main>
+<footer><div class="wrap">© <span id="year">2026</span> NovaFlow. All rights reserved. <span style="float:right">A product concept in development</span></div></footer>
+</body>
+</html>
